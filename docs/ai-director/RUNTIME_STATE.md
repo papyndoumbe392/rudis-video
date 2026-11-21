@@ -3,7 +3,7 @@
 ## Portée
 État opérationnel communiqué par Claude depuis la passation STARCLIP END et validé par Papy Ndoumbe pour intégration dans la mémoire commune. Ce fichier documente l'existant ; il n'autorise aucune modification du code.
 
-**Dernière vérification documentaire : 19 août 2026.**
+**Dernière vérification documentaire : 21 novembre 2026.**
 
 ## RÈGLE STRICTE — synchronisation obligatoire à chaque livraison
 Toute nouvelle version StarClip livrée (par exemple v41.35) doit inclure, dans la même discipline de livraison, une vérification et si nécessaire une mise à jour de `RUNTIME_STATE.md`.
@@ -20,8 +20,8 @@ Un `RUNTIME_STATE.md` périmé ne doit jamais être présenté comme l'état ré
 - La documentation AI Director reste confinée à `docs/ai-director/` sauf approbation explicite contraire.
 
 ## Versions opérationnelles rapportées
-- Application : v41.34, livrée le 18 août 2026.
-- Cloudflare Worker : v5.14.
+- Application : v41.186, livrée le 21 novembre 2026 (v41.186 : collection Rock / Cuir, 11 tenues au total ; v41.185 : collection Adidas + filtre par collection ; v41.184 : bibliothèque Tenues & Accessoires ; v41.182 : Reframe LTX 2.3 ; v41.183 : tolérance 30 s).
+- Cloudflare Worker : v5.68 (v5.68 : détail des erreurs Runway ; aucun changement de Worker en v41.184 à v41.186).
 - Règle de version : la version qui fait foi est celle affichée en bas de page, jamais le titre/onglet du navigateur.
 
 ## Moteurs FAL actifs et validés par génération réelle
