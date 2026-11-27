@@ -5,7 +5,7 @@
 <!-- v41.162 : langue de l'interface choisie par le client (mémorisée), posée avant tout affichage. -->
 <script>try { var l = localStorage.getItem("starclip_langue"); if (/^(fr|en|es|de)$/.test(l || "")) document.documentElement.setAttribute("lang", l); } catch (e) {}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StarClip AI Studio v41.186 · par Studio Rudis, Douala.</title>
+<title>StarClip AI Studio v41.187 · par Studio Rudis, Douala.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
@@ -1633,6 +1633,30 @@
           <p class="sub" style="margin:8px 0 0; opacity:.75;">1 vidéo + 1 à 8 photos de la nouvelle personne. Seules les 15 premières secondes de la vidéo sont utilisées.</p>
           <div class="admCartePied">480p / 720p · facturé sur le solde Higgsfield</div>
         </div>
+        <!-- v41.187 : 🧑‍🎤 HIGGSFIELD — TOUS LES MODÈLES (espace Studio, PIN admin, aucun crédit client, aucun prix client). -->
+        <div class="card admCarte" id="admCarteLipsync" style="border-color:#a3e635;">
+          <div class="admCarteTete">
+          <div class="admCarteVignette"><span class="puce">🎤</span></div>
+            <div class="admCarteTitres">
+  <h2 style="margin:0; color:#a3e635;">LIP-SYNC · PHOTO + CHANSON</h2>
+              <div class="admCarteSous">HIGGSFIELD · SEEDANCE 2.5</div>
+            </div>
+          </div>
+          <p class="sub" style="margin:10px 0 0;">« Une photo + une chanson : le chanteur chante, lèvres synchronisées. »</p>
+        </div>
+
+        <div class="card admCarte" id="admCarteHiggsTous" style="border-color:#a3e635;">
+          <div class="admCarteTete">
+          <div class="admCarteVignette"><span class="puce">🌟</span></div>
+            <div class="admCarteTitres">
+  <h2 style="margin:0; color:#a3e635;">HIGGSFIELD · TOUS LES MODÈLES</h2>
+              <div class="admCarteSous">SEEDANCE 2.5 · KLING 4.0 · GENJUTSU · LIP-SYNC</div>
+            </div>
+          </div>
+          <p class="sub" style="margin:10px 0 0;">« Je te donne tous les modèles Higgsfield : photo + chanson qui chante, vidéo depuis un texte, remplacer une personne, changer le décor… »</p>
+          <p class="sub" style="margin:8px 0 0; opacity:.75;">Aucun crédit client débité · coût estimé affiché avant de lancer.</p>
+          <div class="admCartePied">facturé sur le solde Higgsfield du studio</div>
+        </div>
         <div class="card admCarte" id="admCarteCodes" style="border-color:#fbbf24;">
           <div class="admCarteTete">
           <div class="admCarteVignette"><span class="puce">🎟️</span></div>
@@ -2290,6 +2314,25 @@
 
     </div>
 
+    <!-- ─────────── PAGE ADMIN · HIGGSFIELD (tous les modèles) · v41.187 ─────────── -->
+    <div id="admPageHiggsTous" class="hidden">
+      <h2>🌟 HIGGSFIELD — TOUS LES MODÈLES</h2>
+      <p class="sub">Réservé au Studio : aucun crédit client n'est débité. Le rendu est facturé sur le solde Higgsfield du studio. Le coût estimé est affiché avant de lancer.</p>
+      <div class="card" style="border-color:#a3e635; margin-bottom:16px;">
+        <div class="label" style="margin-top:0;">Raccourci</div>
+        <div class="chips">
+          <button class="chip" id="hfaRecLip">🎤 Faire chanter une photo (lip-sync)</button>
+        </div>
+        <div class="label">Ou choisis un modèle</div>
+        <select id="hfaModele"><option value="">Chargement des modèles…</option></select>
+        <div class="estimate" id="hfaAide" style="margin-top:6px;"></div>
+        <div id="hfaChamps"></div>
+        <button class="master" id="hfaGo" style="margin-top:12px;" disabled>Choisis un modèle</button>
+        <div class="estimate" id="hfaStatut" style="margin-top:8px;"></div>
+        <div id="hfaResultat"></div>
+      </div>
+    </div>
+
     <!-- ─────────── PAGE ADMIN 1 · ALEPH 2.0 ─────────── -->
     <div id="admPageAleph" class="hidden">
       <h2>🎞️ ALEPH 2.0 — ÉDITER / CONSERVER</h2>
@@ -2564,7 +2607,7 @@
     <!-- v41.47 : version en JAUNE VIF. C'est LA référence officielle (jamais
          l'onglet du navigateur) : elle doit se lire d'un coup d'œil après chaque
          déploiement, pas se deviner dans un gris pâle. -->
-    <span style="color:#ffd400; font-weight:800; font-size:14px; letter-spacing:.4px;"> · v41.186</span>
+    <span style="color:#ffd400; font-weight:800; font-size:14px; letter-spacing:.4px;"> · v41.187</span>
 
   </footer>
 </div>
@@ -10039,6 +10082,8 @@ function admGeste() { if (admSession) admDernierGeste = Date.now(); }
   if (cFiche) cFiche.onclick = () => window.open("fiche-moteurs.pdf?v=41151", "_blank");   // v41.127 : une seule page d'admin   // v41.123
   document.getElementById("admCarteStems").onclick = () => admVue("stems");   // stems studio
   { const chg = document.getElementById("admCarteHiggs"); if (chg) chg.onclick = () => admVue("higgs"); }   // v41.178 : Higgsfield
+  { const cls = document.getElementById("admCarteLipsync"); if (cls) cls.onclick = async () => { admVue("higgstous"); if (typeof window.hfaOuvrir === "function") await window.hfaOuvrir(); const b = document.getElementById("hfaRecLip"); if (b) b.click(); }; }   // v41.187 : raccourci Lip-sync
+  { const cht = document.getElementById("admCarteHiggsTous"); if (cht) cht.onclick = () => { admVue("higgstous"); if (typeof window.hfaOuvrir === "function") window.hfaOuvrir(); }; }   // v41.187 : Higgsfield, tous les modèles
   document.getElementById("admRetour").onclick     = () => admVue("choix");
   // Le moindre clic ou frappe dans l'espace admin repousse la fermeture.
   zone.addEventListener("click", admGeste);
@@ -10072,6 +10117,8 @@ function admVue(quoi) {
   if (pst) pst.classList.toggle("hidden", quoi !== "stems");
   const phf = document.getElementById("admPageHiggs");   // v41.178 : Higgsfield
   if (phf) phf.classList.toggle("hidden", quoi !== "higgs");
+  const pht = document.getElementById("admPageHiggsTous");   // v41.187 : Higgsfield, tous les modèles
+  if (pht) pht.classList.toggle("hidden", quoi !== "higgstous");
   // Le bouton Retour n'a de sens que dans un espace de travail.
   ret.classList.toggle("hidden", quoi === "choix");
   document.getElementById("adminZone").scrollTop = 0;
@@ -16621,6 +16668,238 @@ setInterval(function () {
     else if (HFC.modele) hfcMajBouton();
   }
 }, 1000);
+</script>
+<script>
+// v41.187 : 🌟 Higgsfield — TOUS LES MODÈLES dans l'espace Studio (PIN admin).
+// Aucun crédit client, aucun prix client : le Worker (/hf/catalogue, /hf/lancer, /hf/status) vérifie le PIN,
+// valide chaque champ d'après le catalogue, affiche le coût estimé par Higgsfield AVANT le lancement.
+// Rien ici ne touche à la carte « Genjutsu Light » (v41.178) ni aux onglets clients.
+(function hfaInit() {
+  var $a = function (id) { return document.getElementById(id); };
+  if (!$a("hfaModele")) return;
+  var HFA = { cat: null, chargement: false, modele: null, fichiers: {}, urls: {}, devis: null, enCours: false, recette: null };
+  var esc = function (t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  function statut(t) { $a("hfaStatut").innerHTML = t; }
+  function erreur(t) { statut('<span class="err">✗ ' + esc(t) + "</span>"); }
+
+  async function appel(route, corps) {
+    if (!admPin()) throw new Error("PIN administrateur absent — rouvre l'espace admin (◆ en haut de page).");
+    corps.pin = admPin();
+    var r = await fetch(WORKER_URL + route, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+    var d = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(d.error || ("Refus du serveur (" + r.status + ")"));
+    return d;
+  }
+
+  // ——— Chargement du catalogue ———
+  window.hfaOuvrir = async function () {
+    if (HFA.cat || HFA.chargement) { if (HFA.cat) liste(); return; }
+    HFA.chargement = true; statut("Chargement des modèles…");
+    try {
+      var d = await appel("/hf/catalogue", {});
+      HFA.cat = d.modeles || [];
+      statut(d.erreur_catalogue ? '<span class="err">Catalogue automatique indisponible : ' + esc(d.erreur_catalogue) + "</span> Les modèles écrits à la main restent proposés." : "");
+      liste();
+    } catch (e) { erreur((e && e.message) || "Erreur"); $a("hfaModele").innerHTML = '<option value="">— Impossible de charger les modèles —</option>'; }
+    finally { HFA.chargement = false; }
+  };
+
+  function liste() {
+    var sel = $a("hfaModele"); if (!sel || !HFA.cat) return;
+    var garde = HFA.modele && HFA.modele.endpoint;
+    function opts(cat, ico) {
+      return HFA.cat.filter(function (m) { return m.cat === cat; }).map(function (m) {
+        return '<option value="' + esc(m.endpoint) + '"' + (m.endpoint === garde ? " selected" : "") + ">" + ico + " " + esc(m.nom) + "</option>";
+      }).join("");
+    }
+    sel.innerHTML = '<option value="">— Choisis un modèle —</option>'
+      + '<optgroup label="Vidéo">' + opts("video", "🎬") + "</optgroup>"
+      + '<optgroup label="Image">' + opts("image", "🖼️") + "</optgroup>";
+  }
+
+  // ——— Raccourci : lip-sync photo + chanson (Seedance 2.5 · références) ———
+  var REC_LIP = {
+    endpoint: "bytedance/seedance-2.5/reference-to-video",
+    aide: "Une photo du chanteur + sa chanson : Seedance 2.5 le fait chanter, lèvres synchronisées. La vidéo ne doit pas dépasser la durée de la chanson. Le fichier son peut être un .wav, un .mp3 ou un .mp4.",
+    labels: { image_urls: "Photo du chanteur", audio_urls: "Chanson (la voix à synchroniser)", prompt: "Décris la scène" },
+    prompt: "Close-up of the singer, exactly as in the reference image. She SINGS with the reference audio as the soundtrack: her mouth opens and closes precisely in sync with the sung audio, clear lip movements matching each syllable, emotional expressive face, natural eye and eyebrow movements, subtle head sway. Camera: very slow smooth push-in, steady and cinematic, shallow depth of field. Use the reference audio as the soundtrack of the video.",
+    reglages: { generate_audio: true, resolution: "720p", aspect_ratio: "16:9" }
+  };
+  $a("hfaRecLip").onclick = async function () {
+    if (!HFA.cat) await window.hfaOuvrir();
+    if (!HFA.cat || !HFA.cat.some(function (m) { return m.endpoint === REC_LIP.endpoint; })) { erreur("Seedance 2.5 — références n'est pas dans le catalogue."); return; }
+    HFA.recette = REC_LIP; $a("hfaModele").value = REC_LIP.endpoint; choisir(REC_LIP.endpoint);
+  };
+  $a("hfaModele").onchange = function () { HFA.recette = null; choisir(this.value); };
+
+  function lib(nom, d) { return (HFA.recette && HFA.recette.labels && HFA.recette.labels[nom]) || d.l || nom; }
+  function rang(m, nom) { var d = m.champs[nom]; return (d.t === "url" || d.t === "urls") ? 0 : d.t === "txt" ? 1 : 2; }
+
+  function champHtml(m, nom, d) {
+    var id = "hfaC_" + nom, req = (m.requis || []).indexOf(nom) >= 0;
+    var l = '<div class="label">' + esc(lib(nom, d)) + (req ? " *" : "") + "</div>";
+    var st = "width:100%; background:var(--bg); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:10px 12px; font-size:15px;";
+    if (d.t === "url" || d.t === "urls") {
+      // son : on accepte aussi un .mp4 (astuce éprouvée : l'audio d'une vidéo sert de piste)
+      var accept = d.m === "video" ? "video/*,.mp4,.mov,.m4v" : d.m === "audio" ? "audio/*,.wav,.mp3,.m4a,.aif,.aiff,video/mp4" : "image/*";
+      return l + '<div class="chips"><button class="chip" id="' + id + '_btn">📂 ' + (d.t === "urls" ? "Choisir des fichiers" : "Choisir le fichier") + "</button></div>"
+        + '<input type="file" id="' + id + '_in" accept="' + accept + '"' + (d.t === "urls" ? " multiple" : "") + ' style="display:none;">'
+        + '<div class="estimate" id="' + id + '_nom"></div>';
+    }
+    if (d.t === "txt") return l + '<textarea id="' + id + '" style="' + st + " min-height:" + (d.max > 400 ? 90 : 44) + 'px;"></textarea>';
+    if (d.t === "enum") return l + '<select id="' + id + '" style="' + st + '">' + d.v.map(function (v) { return '<option value="' + esc(v) + '"' + (String(v) === String(d.d) ? " selected" : "") + ">" + esc(v) + "</option>"; }).join("") + "</select>";
+    if (d.t === "int" || d.t === "num") return l + '<input type="number" id="' + id + '" min="' + d.min + '" max="' + d.max + '" step="' + (d.t === "int" ? 1 : "any") + '" value="' + (d.d != null ? d.d : "") + '" style="' + st + '">';
+    if (d.t === "bool") return '<label style="display:flex; gap:8px; align-items:center; margin-top:10px;"><input type="checkbox" id="' + id + '"' + (d.d ? " checked" : "") + "> " + esc(d.l || nom) + "</label>";
+    if (d.t === "uuid" || d.t === "slug") return l + '<input type="text" id="' + id + '" style="' + st + '">';
+    return "";
+  }
+
+  function choisir(endpoint) {
+    HFA.modele = (HFA.cat || []).find(function (m) { return m.endpoint === endpoint; }) || null;
+    HFA.fichiers = {}; HFA.devis = null;
+    $a("hfaResultat").innerHTML = "";
+    var zone = $a("hfaChamps");
+    if (!HFA.modele) { zone.innerHTML = ""; $a("hfaAide").textContent = ""; majBouton(); return; }
+    var m = HFA.modele;
+    $a("hfaAide").textContent = (HFA.recette && HFA.recette.aide) || m.aide || "";
+    var noms = Object.keys(m.champs).sort(function (a, b) { return rang(m, a) - rang(m, b); });
+    var haut = "", bas = "";
+    noms.forEach(function (n) { var h = champHtml(m, n, m.champs[n]); if (m.champs[n].avance) bas += h; else haut += h; });
+    zone.innerHTML = haut + (bas ? '<details style="margin-top:8px;"><summary style="cursor:pointer;">⚙️ Réglages avancés</summary>' + bas + "</details>" : "");
+    lier();
+    if (HFA.recette) {
+      if (HFA.recette.prompt && $a("hfaC_prompt")) $a("hfaC_prompt").value = HFA.recette.prompt;
+      Object.keys(HFA.recette.reglages || {}).forEach(function (k) {
+        var el = $a("hfaC_" + k), v = HFA.recette.reglages[k]; if (!el) return;
+        if (el.type === "checkbox") el.checked = !!v; else el.value = String(v);
+      });
+    }
+    majBouton();
+  }
+
+  function lier() {
+    var m = HFA.modele; if (!m) return;
+    Object.keys(m.champs).forEach(function (nom) {
+      var d = m.champs[nom], id = "hfaC_" + nom;
+      if (d.t === "url" || d.t === "urls") {
+        var btn = $a(id + "_btn"), inp = $a(id + "_in");
+        btn.onclick = function () { inp.click(); };
+        inp.onchange = function (e) {
+          var fs = Array.prototype.slice.call(e.target.files || [], 0, d.t === "urls" ? d.max : 1);
+          HFA.fichiers[nom] = fs; HFA.devis = null;
+          $a(id + "_nom").textContent = fs.length ? "✓ " + fs.map(function (f) { return f.name; }).join(", ") : "";
+          majBouton();
+        };
+      } else {
+        var el = $a(id);
+        if (el) el.oninput = el.onchange = function () { HFA.devis = null; majBouton(); };
+      }
+    });
+  }
+
+  function lireReglages() {
+    var m = HFA.modele, p = {};
+    Object.keys(m.champs).forEach(function (nom) {
+      var d = m.champs[nom], el = $a("hfaC_" + nom);
+      if (!el || d.t === "url" || d.t === "urls") return;
+      if (d.t === "bool") { p[nom] = !!el.checked; return; }
+      var v = String(el.value == null ? "" : el.value).trim();
+      if (v === "") return;
+      if (d.t === "int" || d.t === "num") { var n = Number(v); if (isFinite(n)) p[nom] = n; return; }
+      p[nom] = v;
+    });
+    return p;
+  }
+
+  function manque() {
+    var m = HFA.modele; if (!m) return "Choisis un modèle";
+    var p = lireReglages();
+    for (var i = 0; i < (m.requis || []).length; i++) {
+      var nom = m.requis[i], d = m.champs[nom];
+      if (d.t === "url" || d.t === "urls") { if (!(HFA.fichiers[nom] || []).length) return "Ajoute : " + lib(nom, d); }
+      else if (p[nom] === undefined) return "Remplis : " + lib(nom, d);
+    }
+    if (m.unDe && !m.unDe.some(function (k) { return (HFA.fichiers[k] || []).length; })) return "Ajoute au moins un fichier de référence";
+    return "";
+  }
+
+  function majBouton() {
+    var b = $a("hfaGo"); if (!b) return;
+    if (HFA.enCours) { b.disabled = true; b.textContent = "⏳ En cours…"; return; }
+    var mq = manque();
+    if (mq) { b.disabled = true; b.textContent = mq; return; }
+    b.disabled = false;
+    b.textContent = HFA.devis ? "🚀 Lancer maintenant (≈ " + HFA.devis.usd + " $)" : "💰 Voir le coût estimé";
+  }
+
+  // Envoie chaque fichier une seule fois, renvoie le corps complet.
+  async function construire() {
+    var m = HFA.modele, p = lireReglages();
+    for (var nom in m.champs) {
+      var d = m.champs[nom];
+      if (d.t !== "url" && d.t !== "urls") continue;
+      var fs = HFA.fichiers[nom] || []; if (!fs.length) continue;
+      var urls = [];
+      for (var j = 0; j < fs.length; j++) {
+        var f = fs[j], cle = f.name + "|" + f.size + "|" + f.lastModified;
+        if (!HFA.urls[cle]) { statut("Envoi de « " + esc(f.name) + " »… (" + (j + 1) + "/" + fs.length + ")"); HFA.urls[cle] = await hebergerFichierAdmin(f, f.name); }
+        urls.push(HFA.urls[cle]);
+      }
+      p[nom] = d.t === "urls" ? urls : urls[0];
+    }
+    return { endpoint: m.endpoint, payload: p };
+  }
+
+  $a("hfaGo").onclick = async function () {
+    if (HFA.enCours || !HFA.modele || manque()) return;
+    if (window.SIM_GLOBAL) { statut('<span class="err">Simulation sans frais active : désactive-la pour lancer Higgsfield.</span>'); return; }
+    HFA.enCours = true; majBouton();
+    try {
+      if (!HFA.devis) {                                  // 1er clic : coût estimé, rien n'est lancé
+        var corps = await construire();
+        statut("Calcul du coût…");
+        var r = await appel("/hf/lancer", Object.assign({ seulement_cout: true }, corps));
+        HFA.devis = { corps: corps, usd: (r.usd == null ? "?" : Number(r.usd).toFixed(2)) };
+        statut("Coût estimé par Higgsfield : <b>≈ " + HFA.devis.usd + " $</b>. Touche « Lancer maintenant » pour confirmer.");
+        return;
+      }
+      if (!confirm("Lancer ce rendu ? Il sera facturé sur le solde Higgsfield du studio (≈ " + HFA.devis.usd + " $).")) return;
+      var corps2 = HFA.devis.corps; HFA.devis = null;
+      statut("Envoi à Higgsfield…");
+      var s = await appel("/hf/lancer", corps2);
+      if (!s.request_id) throw new Error("Higgsfield n'a pas renvoyé d'identifiant de tâche.");
+      await suivre(s.request_id);
+    } catch (e) { erreur((e && e.message) || "Erreur"); }
+    finally { HFA.enCours = false; majBouton(); }
+  };
+
+  async function suivre(id) {
+    var debut = Date.now();
+    $a("hfaResultat").innerHTML = "";
+    for (var k = 0; k < 360; k++) {
+      await new Promise(function (r) { setTimeout(r, 5000); });
+      var s;
+      try { s = await appel("/hf/status", { request_id: id }); } catch (e) { if (k > 5) throw e; continue; }
+      if (s.status === "completed") {
+        var h = "";
+        if (s.video && s.video.url) { var u = esc(s.video.url); h += '<video controls playsinline style="width:100%;margin-top:10px;border-radius:10px;" src="' + u + '"></video><div class="chips" style="margin-top:8px;"><a class="chip" href="' + u + '" download target="_blank" rel="noopener noreferrer">⬇️ Télécharger</a></div>'; }
+        (s.images || []).forEach(function (im, i) { if (!im || !im.url) return; var u2 = esc(im.url); h += '<div style="margin-top:8px;"><img src="' + u2 + '" alt="Image ' + (i + 1) + '" style="width:100%;border-radius:10px;"><div class="chips" style="margin-top:6px;"><a class="chip" href="' + u2 + '" download target="_blank" rel="noopener noreferrer">⬇️ Télécharger</a></div></div>'; });
+        if (!h) throw new Error("Terminé, mais aucun fichier dans la réponse.");
+        statut("<span class='okc'>✓ Prêt !</span> Télécharge-le vite : Higgsfield ne le garde que quelques jours.");
+        $a("hfaResultat").innerHTML = h;
+        return;
+      }
+      if (s.status === "nsfw") throw new Error("Refusé par la modération de Higgsfield (non facturé).");
+      if (s.status === "failed" || s.status === "canceled") throw new Error("Higgsfield n'a pas livré : " + String(s.error || "motif non précisé").slice(0, 200));
+      var min = Math.floor((Date.now() - debut) / 60000);
+      statut((s.status === "queued" ? "En file d'attente…" : "Génération en cours…") + " (" + min + " min) — ne relance pas.");
+    }
+    throw new Error("Toujours pas fini après 30 minutes. Identifiant de la tâche : " + id);
+  }
+
+  majBouton();
+})();
+
 </script>
 <script src="i18n/i18n.js?v=41174" defer></script>
 <script src="naya/naya.js?v=41174" defer></script>
