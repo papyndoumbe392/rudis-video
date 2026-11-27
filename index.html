@@ -5,7 +5,7 @@
 <!-- v41.162 : langue de l'interface choisie par le client (mémorisée), posée avant tout affichage. -->
 <script>try { var l = localStorage.getItem("starclip_langue"); if (/^(fr|en|es|de)$/.test(l || "")) document.documentElement.setAttribute("lang", l); } catch (e) {}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StarClip AI Studio v41.187 · par Studio Rudis, Douala.</title>
+<title>StarClip AI Studio v41.189 · par Studio Rudis, Douala.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
@@ -1633,7 +1633,7 @@
           <p class="sub" style="margin:8px 0 0; opacity:.75;">1 vidéo + 1 à 8 photos de la nouvelle personne. Seules les 15 premières secondes de la vidéo sont utilisées.</p>
           <div class="admCartePied">480p / 720p · facturé sur le solde Higgsfield</div>
         </div>
-        <!-- v41.187 : 🧑‍🎤 HIGGSFIELD — TOUS LES MODÈLES (espace Studio, PIN admin, aucun crédit client, aucun prix client). -->
+        <!-- v41.189 : 🧑‍🎤 HIGGSFIELD — TOUS LES MODÈLES (espace Studio, PIN admin, aucun crédit client, aucun prix client). -->
         <div class="card admCarte" id="admCarteLipsync" style="border-color:#a3e635;">
           <div class="admCarteTete">
           <div class="admCarteVignette"><span class="puce">🎤</span></div>
@@ -2314,7 +2314,7 @@
 
     </div>
 
-    <!-- ─────────── PAGE ADMIN · HIGGSFIELD (tous les modèles) · v41.187 ─────────── -->
+    <!-- ─────────── PAGE ADMIN · HIGGSFIELD (tous les modèles) · v41.189 ─────────── -->
     <div id="admPageHiggsTous" class="hidden">
       <h2>🌟 HIGGSFIELD — TOUS LES MODÈLES</h2>
       <p class="sub">Réservé au Studio : aucun crédit client n'est débité. Le rendu est facturé sur le solde Higgsfield du studio. Le coût estimé est affiché avant de lancer.</p>
@@ -2607,7 +2607,7 @@
     <!-- v41.47 : version en JAUNE VIF. C'est LA référence officielle (jamais
          l'onglet du navigateur) : elle doit se lire d'un coup d'œil après chaque
          déploiement, pas se deviner dans un gris pâle. -->
-    <span style="color:#ffd400; font-weight:800; font-size:14px; letter-spacing:.4px;"> · v41.187</span>
+    <span style="color:#ffd400; font-weight:800; font-size:14px; letter-spacing:.4px;"> · v41.189</span>
 
   </footer>
 </div>
@@ -10082,8 +10082,8 @@ function admGeste() { if (admSession) admDernierGeste = Date.now(); }
   if (cFiche) cFiche.onclick = () => window.open("fiche-moteurs.pdf?v=41151", "_blank");   // v41.127 : une seule page d'admin   // v41.123
   document.getElementById("admCarteStems").onclick = () => admVue("stems");   // stems studio
   { const chg = document.getElementById("admCarteHiggs"); if (chg) chg.onclick = () => admVue("higgs"); }   // v41.178 : Higgsfield
-  { const cls = document.getElementById("admCarteLipsync"); if (cls) cls.onclick = async () => { admVue("higgstous"); if (typeof window.hfaOuvrir === "function") await window.hfaOuvrir(); const b = document.getElementById("hfaRecLip"); if (b) b.click(); }; }   // v41.187 : raccourci Lip-sync
-  { const cht = document.getElementById("admCarteHiggsTous"); if (cht) cht.onclick = () => { admVue("higgstous"); if (typeof window.hfaOuvrir === "function") window.hfaOuvrir(); }; }   // v41.187 : Higgsfield, tous les modèles
+  { const cls = document.getElementById("admCarteLipsync"); if (cls) cls.onclick = async () => { admVue("higgstous"); if (typeof window.hfaOuvrir === "function") await window.hfaOuvrir(); const b = document.getElementById("hfaRecLip"); if (b) b.click(); }; }   // v41.189 : raccourci Lip-sync
+  { const cht = document.getElementById("admCarteHiggsTous"); if (cht) cht.onclick = () => { admVue("higgstous"); if (typeof window.hfaOuvrir === "function") window.hfaOuvrir(); }; }   // v41.189 : Higgsfield, tous les modèles
   document.getElementById("admRetour").onclick     = () => admVue("choix");
   // Le moindre clic ou frappe dans l'espace admin repousse la fermeture.
   zone.addEventListener("click", admGeste);
@@ -10117,7 +10117,7 @@ function admVue(quoi) {
   if (pst) pst.classList.toggle("hidden", quoi !== "stems");
   const phf = document.getElementById("admPageHiggs");   // v41.178 : Higgsfield
   if (phf) phf.classList.toggle("hidden", quoi !== "higgs");
-  const pht = document.getElementById("admPageHiggsTous");   // v41.187 : Higgsfield, tous les modèles
+  const pht = document.getElementById("admPageHiggsTous");   // v41.189 : Higgsfield, tous les modèles
   if (pht) pht.classList.toggle("hidden", quoi !== "higgstous");
   // Le bouton Retour n'a de sens que dans un espace de travail.
   ret.classList.toggle("hidden", quoi === "choix");
@@ -16670,7 +16670,7 @@ setInterval(function () {
 }, 1000);
 </script>
 <script>
-// v41.187 : 🌟 Higgsfield — TOUS LES MODÈLES dans l'espace Studio (PIN admin).
+// v41.189 : 🌟 Higgsfield — TOUS LES MODÈLES dans l'espace Studio (PIN admin).
 // Aucun crédit client, aucun prix client : le Worker (/hf/catalogue, /hf/lancer, /hf/status) vérifie le PIN,
 // valide chaque champ d'après le catalogue, affiche le coût estimé par Higgsfield AVANT le lancement.
 // Rien ici ne touche à la carte « Genjutsu Light » (v41.178) ni aux onglets clients.
@@ -16723,7 +16723,18 @@ setInterval(function () {
     aide: "Une photo du chanteur + sa chanson : Seedance 2.5 le fait chanter, lèvres synchronisées. La vidéo ne doit pas dépasser la durée de la chanson. Le fichier son peut être un .wav, un .mp3 ou un .mp4.",
     labels: { image_urls: "Photo du chanteur", audio_urls: "Chanson (la voix à synchroniser)", prompt: "Décris la scène" },
     prompt: "Close-up of the singer, exactly as in the reference image. She SINGS with the reference audio as the soundtrack: her mouth opens and closes precisely in sync with the sung audio, clear lip movements matching each syllable, emotional expressive face, natural eye and eyebrow movements, subtle head sway. Camera: very slow smooth push-in, steady and cinematic, shallow depth of field. Use the reference audio as the soundtrack of the video.",
-    reglages: { generate_audio: true, resolution: "720p", aspect_ratio: "16:9" }
+    reglages: { generate_audio: true, resolution: "720p", aspect_ratio: "16:9" },
+    styles: [
+      { n: "📷 Cam 1 · gros plan micro", t: "Live concert, one continuous shot. Close-up of the woman singer, keeping exactly the same face, hair, earrings and outfit as the reference image. She sings into the microphone with emotion, her lips perfectly lip-synced to the provided vocal audio, natural mouth shapes, eyes glistening, subtle head movements. Behind her, softly blurred, her band keeps playing, moving to the rhythm. Magenta and purple stage lights with warm rim light on her face, shallow depth of field, slow gentle push-in, cinematic, realistic motion, no text, no subtitles. Use the reference audio as the soundtrack." },
+      { n: "📷 Cam 2 · arc côté gauche + geste", t: "Live concert, one continuous shot. The camera moves in with a gentle arc around her to a close-up of the woman's face and shoulders, slightly from her left side, keeping exactly the same face, hair, earrings and outfit as the reference image. She sings into the microphone with emotion, her lips perfectly lip-synced to the provided vocal audio, natural mouth shapes, eyes glistening, subtle head movements and a hand gesture toward the audience. Behind her, softly blurred, her band keeps playing, all moving to the rhythm. Magenta and purple stage lights with warm rim light on her face, shallow depth of field, cinematic, realistic motion, no text, no subtitles. Use the reference audio as the soundtrack." },
+      { n: "📷 Cam 3 · plan large amplis + batterie (zoom avant)", t: "Live concert, one continuous wide shot of the whole stage, exactly as in the reference image: the singer at the microphone in the center, with the guitar amplifiers and the drum kit clearly visible around her, the band members in place. She sings with emotion, her lips perfectly lip-synced to the provided vocal audio, natural mouth shapes, subtle head movements and a hand gesture; the drummer hits the drums and the musicians play, all moving to the rhythm. The camera performs a slight slow zoom-in toward the stage, steady and smooth. Magenta and purple stage lights, warm rim light, cinematic, realistic motion, no text, no subtitles. Use the reference audio as the soundtrack." },
+      { n: "🎤 Gros plan émotion", t: "Close-up of the singer, exactly as in the reference image. She SINGS with the reference audio as the soundtrack: her mouth opens wide and closes precisely in sync with every sung syllable, full-voice singing, visible breath, jaw and lips clearly moving, emotional expressive face, eyebrows lifting on high notes, eyes closing on long notes, subtle head sway. Camera: very slow smooth push-in, shallow depth of field, cinematic light. Use the reference audio as the soundtrack." },
+      { n: "🎶 Plan moyen scène", t: "Medium shot of the singer, exactly as in the reference image, performing on stage with a microphone. She SINGS the reference audio with full energy: mouth moving precisely in sync with the lyrics, expressive face, shoulders and arms moving with the rhythm, natural hand gestures, head swaying. Camera: slow steady dolly, slight handheld feel, warm stage lights. Use the reference audio as the soundtrack." },
+      { n: "🎬 Plan large", t: "Wide shot of the singer in her setting, exactly as in the reference image. She SINGS the reference audio: lips synchronized to every syllable, whole body dancing gently to the rhythm, confident expressive performance. Camera: slow smooth drift and gentle zoom-in, cinematic depth. Use the reference audio as the soundtrack." },
+      { n: "🌀 Caméra qui tourne", t: "The singer, exactly as in the reference image, SINGS the reference audio, lips perfectly synchronized to the vocals, passionate expression. Camera: slow smooth orbit around her, 45 degrees, keeping her face in frame, cinematic lighting, shallow depth of field. Use the reference audio as the soundtrack." },
+      { n: "😢 Chant tendre", t: "Intimate close-up of the singer, exactly as in the reference image. She SINGS softly and tenderly with the reference audio: small precise mouth movements in sync with the lyrics, glistening eyes, gentle sad smile, slow blinks, slight head tilt. Camera: almost still, very slow push-in, soft natural light. Use the reference audio as the soundtrack." },
+      { n: "🔥 Énergie danse", t: "The singer, exactly as in the reference image, SINGS the reference audio with high energy and DANCES: mouth synchronized to each syllable, big smile, shoulders and hips moving on the beat, arms and hands expressive. Camera: dynamic but smooth tracking shot, slight push-in on the chorus, vibrant colors. Use the reference audio as the soundtrack." }
+    ]
   };
   $a("hfaRecLip").onclick = async function () {
     if (!HFA.cat) await window.hfaOuvrir();
@@ -16767,6 +16778,16 @@ setInterval(function () {
     noms.forEach(function (n) { var h = champHtml(m, n, m.champs[n]); if (m.champs[n].avance) bas += h; else haut += h; });
     zone.innerHTML = haut + (bas ? '<details style="margin-top:8px;"><summary style="cursor:pointer;">⚙️ Réglages avancés</summary>' + bas + "</details>" : "");
     lier();
+    if (HFA.recette && HFA.recette.styles && $a("hfaC_prompt")) {
+      var pz = $a("hfaC_prompt"), bar = document.createElement("div");
+      bar.className = "chips"; bar.style.margin = "6px 0";
+      HFA.recette.styles.forEach(function (st) {
+        var bt = document.createElement("button"); bt.className = "chip"; bt.textContent = st.n;
+        bt.onclick = function () { pz.value = st.t; HFA.devis = null; majBouton(); };
+        bar.appendChild(bt);
+      });
+      pz.parentNode.insertBefore(bar, pz);
+    }
     if (HFA.recette) {
       if (HFA.recette.prompt && $a("hfaC_prompt")) $a("hfaC_prompt").value = HFA.recette.prompt;
       Object.keys(HFA.recette.reglages || {}).forEach(function (k) {
