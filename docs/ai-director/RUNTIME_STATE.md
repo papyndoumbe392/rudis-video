@@ -3,7 +3,7 @@
 ## Portée
 État opérationnel communiqué par Claude depuis la passation STARCLIP END et validé par Papy Ndoumbe pour intégration dans la mémoire commune. Ce fichier documente l'existant ; il n'autorise aucune modification du code.
 
-**Dernière vérification documentaire : 21 novembre 2026.**
+**Dernière vérification documentaire : 21 novembre 2026. Mise à jour partielle le 30 novembre 2026 (deux fois) : ligne Cloudflare Worker uniquement.**
 
 ## RÈGLE STRICTE — synchronisation obligatoire à chaque livraison
 Toute nouvelle version StarClip livrée (par exemple v41.35) doit inclure, dans la même discipline de livraison, une vérification et si nécessaire une mise à jour de `RUNTIME_STATE.md`.
@@ -21,7 +21,14 @@ Un `RUNTIME_STATE.md` périmé ne doit jamais être présenté comme l'état ré
 
 ## Versions opérationnelles rapportées
 - Application : v41.186, livrée le 21 novembre 2026 (v41.186 : collection Rock / Cuir, 11 tenues au total ; v41.185 : collection Adidas + filtre par collection ; v41.184 : bibliothèque Tenues & Accessoires ; v41.182 : Reframe LTX 2.3 ; v41.183 : tolérance 30 s).
-- Cloudflare Worker : v5.68 (v5.68 : détail des erreurs Runway ; aucun changement de Worker en v41.184 à v41.186).
+- Cloudflare Worker : v5.71-test, déployée le 30 novembre 2026 ; déploiement confirmé par Papy Ndoumbe (capture Cloudflare).
+  - v5.71-test : identique à la v5.70, plus la route Studio `/studio/test-llm` (PIN). Cette route est PRÉSENTE MAIS DÉSACTIVÉE (`TEST_LLM.actif = false`) : elle refuse toute demande et n'appelle aucun fournisseur. Aucun test payant n'a été lancé. Son activation exige une modification du code, un nouveau déploiement et l'accord explicite de Papy Ndoumbe.
+  - Prévu pour le test (non lancé) : une seule suite de 3 appels à `openai/gpt-5-mini` via fal (`openrouter/router/openai/v1/responses`), sans relance automatique, aucun appel Higgsfield ; coût estimé inférieur à 0,02 $.
+  - v5.70 (déployée puis remplacée le 30 novembre 2026 ; racine confirmée en 5.70 par Papy) : correction d'affichage de version seulement.
+    La racine et `/selftest` renvoyaient encore « 5.68 » en v5.69 ; une constante unique `WORKER_VERSION` sert désormais aux deux (elle vaut « 5.71-test » dans la version déployée).
+  - v5.69 (27 novembre 2026) : routes Studio `/hf/catalogue` et `/hf/lancer` (tous les modèles Higgsfield, PIN, aucun débit client, coût estimé avant lancement).
+  - v5.68 : détail des erreurs Runway.
+- Note du 30 novembre 2026 : la ligne « Application » ci-dessus n'a pas été revérifiée lors de cette mise à jour. Le dépôt GitHub affiche v41.189 dans `index.html` ; à confirmer par le pied de page en production avant de modifier cette ligne.
 - Règle de version : la version qui fait foi est celle affichée en bas de page, jamais le titre/onglet du navigateur.
 
 ## Moteurs FAL actifs et validés par génération réelle
