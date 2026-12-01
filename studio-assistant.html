@@ -62,10 +62,12 @@
     </div>
     <div class="carte"><div id="fil"></div></div>
     <div class="carte">
-      <textarea id="texte" placeholder="Ex. : Fais marcher Kissila le long de la Seine, plan de 4 s, 720p, format 9:16."></textarea>
+      <textarea id="texte" placeholder="Ex. : Fais marcher Kissila le long de la Seine, 720p, 9:16. Lip-sync : joins 📷 la photo + 🎵 la chanson, puis « fais-le chanter, gros plan, 720p, 16:9 »."></textarea>
       <div class="ligne" style="margin-top:8px;">
         <label class="gris" style="padding:11px 14px;border-radius:10px;cursor:pointer;">📷 Photo<input id="fichier" type="file" accept="image/png,image/jpeg,image/webp" class="cache"></label>
+        <label class="gris" style="padding:11px 14px;border-radius:10px;cursor:pointer;">🎵 Chanson<input id="fichierSon" type="file" accept="audio/*,.wav,.mp3,.m4a,video/mp4,.mp4" class="cache"></label>
         <span class="photos grand" id="photos">Aucune photo jointe.</span>
+        <span class="photos grand" id="chanson"></span>
         <button class="or" id="btnEnvoyer">Envoyer</button>
       </div>
       <div id="infoEnvoi" class="etat"></div>
@@ -77,7 +79,7 @@
 "use strict";
 const WORKER = "https://starclip.epoupapierrendoumbe.workers.dev";
 const $ = id => document.getElementById(id);
-const S = { jeton: null, conv: "", photos: [], envoi: false, suivis: {} };
+const S = { jeton: null, conv: "", photos: [], chansons: [], envoi: false, suivis: {} };
 const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const dollars = x => (Number(x) || 0).toFixed(2) + " $";
 const ETATS = { proposee: "En attente de ta confirmation", en_cours: "Envoi en cours…", lancee: "Lancé chez Higgsfield", terminee: "Terminé",
@@ -224,17 +226,44 @@ async function envoyerPhoto(fichier) {
   } catch (e) { S.photos = []; $("photos").innerHTML = '<span class="err">' + esc(e.message) + "</span>"; }
 }
 
+// v5.76 : durée réelle de la chanson, mesurée ici (le Worker s'en sert pour la durée de la vidéo)
+function dureeFichier(fichier) {
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(fichier);
+    const el = document.createElement(/^video\//.test(fichier.type) ? "video" : "audio");
+    const fin = (v, e) => { URL.revokeObjectURL(url); clearTimeout(t); e ? ko(e) : ok(v); };
+    const t = setTimeout(() => fin(null, new Error("Durée illisible.")), 15000);
+    el.preload = "metadata";
+    el.onloadedmetadata = () => Number.isFinite(el.duration) && el.duration > 0 ? fin(el.duration) : fin(null, new Error("Durée illisible."));
+    el.onerror = () => fin(null, new Error("Ce fichier son n'est pas lisible par le navigateur."));
+    el.src = url;
+  });
+}
+async function envoyerChanson(fichier) {
+  $("chanson").textContent = "Envoi de la chanson…";
+  try {
+    const type = fichier.type || (/\.wav$/i.test(fichier.name) ? "audio/wav" : /\.mp3$/i.test(fichier.name) ? "audio/mpeg" : /\.m4a$/i.test(fichier.name) ? "audio/mp4" : /\.mp4$/i.test(fichier.name) ? "video/mp4" : "");
+    const duree = await dureeFichier(fichier);
+    const r = await appel("/assistant/studio/upload-init", { content_type: type, file_name: fichier.name });
+    if (!r.ok || !r.d.upload_url) throw new Error(r.d.error || "Hébergement refusé.");
+    const put = await fetch(r.d.upload_url, { method: "PUT", headers: { "Content-Type": type }, body: fichier });
+    if (!put.ok) throw new Error("Envoi impossible (code " + put.status + ").");
+    S.chansons = [{ url: r.d.file_url, duree_s: Math.round(duree * 1000) / 1000 }];
+    $("chanson").textContent = "✅ Chanson jointe : " + fichier.name + " (" + duree.toFixed(1) + " s" + (duree > 15 ? " — la vidéo fera 15 s" : "") + ")";
+  } catch (e) { S.chansons = []; $("chanson").innerHTML = '<span class="err">' + esc(e.message) + "</span>"; }
+}
+
 async function envoyer() {
   const texte = $("texte").value.trim();
   if (!texte || S.envoi) return;
   S.envoi = true; $("btnEnvoyer").disabled = true; $("infoEnvoi").textContent = "L'Assistant réfléchit…";
-  ajouterMessage("user", texte + (S.photos.length ? "\n📷 photo jointe" : ""));
+  ajouterMessage("user", texte + (S.photos.length ? "\n📷 photo jointe" : "") + (S.chansons.length ? "\n🎵 chanson jointe (" + S.chansons[0].duree_s.toFixed(1) + " s)" : ""));
   try {
-    const r = await appel("/assistant/studio/message", { conversation_id: S.conv, texte, photos: S.photos });
+    const r = await appel("/assistant/studio/message", { conversation_id: S.conv, texte, photos: S.photos, chansons: S.chansons });
     if (r.d.conversation_id) S.conv = r.d.conversation_id;
     if (!r.ok) { $("infoEnvoi").innerHTML = '<span class="err">' + esc(r.d.error || "Erreur.") + "</span>"; return; }
     ajouterMessage("assistant", r.d.reponse, r.d.proposition);
-    $("texte").value = ""; S.photos = []; $("photos").textContent = "Aucune photo jointe."; $("infoEnvoi").textContent = "";
+    $("texte").value = ""; S.photos = []; $("photos").textContent = "Aucune photo jointe."; S.chansons = []; $("chanson").textContent = ""; $("infoEnvoi").textContent = "";
     await majEtat();
   } catch (e) { $("infoEnvoi").innerHTML = '<span class="err">' + esc(e.message || "Serveur injoignable.") + "</span>"; }
   finally { S.envoi = false; $("btnEnvoyer").disabled = false; }
@@ -244,6 +273,7 @@ $("btnPin").onclick = entrer;
 $("pin").addEventListener("keydown", e => { if (e.key === "Enter") entrer(); });
 $("btnEnvoyer").onclick = envoyer;
 $("fichier").onchange = e => { const f = e.target.files && e.target.files[0]; if (f) envoyerPhoto(f); e.target.value = ""; };
+$("fichierSon").onchange = e => { const f = e.target.files && e.target.files[0]; if (f) envoyerChanson(f); e.target.value = ""; };
 $("listeConv").onchange = e => chargerConversation(e.target.value);
 $("btnNouvelle").onclick = () => { $("listeConv").value = ""; chargerConversation(""); };
 $("btnQuitter").onclick = () => sortir("Session fermée.");
